@@ -39,6 +39,8 @@ Route::prefix('v1')->group(function () {
         });
         Route::middleware('module:VTS')->group(function () {
             Route::get('/vehicles', [MobilityController::class, 'index'])->middleware('role:super_admin,organization_admin,security_officer,staff');
+            Route::get('/vehicles/{vehicle}/trail', [MobilityController::class, 'trail'])->middleware('role:super_admin,organization_admin,security_officer,staff');
+            Route::get('/vehicles/{vehicle}/events', [MobilityController::class, 'events'])->middleware('role:super_admin,organization_admin,security_officer,staff');
             Route::post('/vehicles', [MobilityController::class, 'store'])->middleware('role:organization_admin');
             Route::post('/vehicles/{vehicle}/telemetry', [MobilityController::class, 'telemetry'])->middleware(['role:organization_admin,security_officer', 'throttle:120,1']);
         });
